@@ -131,6 +131,18 @@ class HomeController extends GetxController {
     Get.toNamed(AppRoutes.search);
   }
 
+  void openAllProperties({String? purpose}) {
+    final String selected = purpose ??
+        (selectedCategory.value == 'Buy' || selectedCategory.value == 'Sell'
+            ? selectedCategory.value
+            : 'All');
+    AppLogger.info('Navigating to all properties (purpose=$selected)');
+    Get.toNamed(
+      AppRoutes.allProperties,
+      arguments: {'purpose': selected},
+    );
+  }
+
   void onNotificationTap() {
     AppLogger.info('Notification clicked');
   }

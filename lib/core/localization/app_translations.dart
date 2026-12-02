@@ -149,6 +149,25 @@ class AppTranslations extends Translations {
           AppStrings.savedProperties: 'Saved Properties',
           AppStrings.settings: 'Settings',
           AppStrings.logout: 'Logout',
+
+          // All Properties & Filters
+          AppStrings.allProperties: 'All Properties',
+          AppStrings.rent: 'Rent',
+          AppStrings.filter: 'Filter',
+          AppStrings.resetFilters: 'Reset',
+          AppStrings.sortBy: 'Sort By',
+          AppStrings.newest: 'Newest',
+          AppStrings.priceLowToHigh: 'Price: Low to High',
+          AppStrings.priceHighToLow: 'Price: High to Low',
+          AppStrings.bedrooms: 'Bedrooms',
+          AppStrings.any: 'Any',
+          AppStrings.noPropertiesFound: 'No Properties Found',
+          AppStrings.noPropertiesFoundDesc:
+              'Try adjusting your search or filters to find what you are looking for.',
+          AppStrings.somethingWentWrong: 'Something went wrong',
+          AppStrings.retry: 'Retry',
+          AppStrings.loading: 'Loading...',
+          AppStrings.propertiesFound: 'Properties',
         },
         'bn_BD': {
           AppStrings.appName: 'ঘরবাড়ি',
@@ -295,6 +314,25 @@ class AppTranslations extends Translations {
           AppStrings.savedProperties: 'সংরক্ষিত প্রপার্টি',
           AppStrings.settings: 'সেটিংস',
           AppStrings.logout: 'লগআউট',
+
+          // All Properties & Filters
+          AppStrings.allProperties: 'সকল প্রপার্টি',
+          AppStrings.rent: 'ভাড়া',
+          AppStrings.filter: 'ফিল্টার',
+          AppStrings.resetFilters: 'রিসেট',
+          AppStrings.sortBy: 'সাজান',
+          AppStrings.newest: 'নতুন',
+          AppStrings.priceLowToHigh: 'মূল্য: কম থেকে বেশি',
+          AppStrings.priceHighToLow: 'মূল্য: বেশি থেকে কম',
+          AppStrings.bedrooms: 'বেডরুম',
+          AppStrings.any: 'যেকোনো',
+          AppStrings.noPropertiesFound: 'কোনো প্রপার্টি পাওয়া যায়নি',
+          AppStrings.noPropertiesFoundDesc:
+              'আপনার অনুসন্ধান বা ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।',
+          AppStrings.somethingWentWrong: 'কিছু একটা ভুল হয়েছে',
+          AppStrings.retry: 'আবার চেষ্টা করুন',
+          AppStrings.loading: 'লোড হচ্ছে...',
+          AppStrings.propertiesFound: 'টি প্রপার্টি',
         },
       };
 }

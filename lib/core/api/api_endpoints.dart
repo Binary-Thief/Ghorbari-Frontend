@@ -9,4 +9,10 @@ class ApiEndpoint {
   static const String login = '$baseUrl/auth/login';
   static const String googleSignIn = '$baseUrl/auth/google';
   static const String refreshToken = '$baseUrl/auth/refresh';
+
+  /// ========================= PROPERTY ENDPOINTS =========================
+  static const String properties = '$baseUrl/properties';
+  static String propertyDetail(String id) => '$baseUrl/properties/$id';
+  static String toggleFavoriteProperty(String id) =>
+      '$baseUrl/properties/$id/favorite';
 }

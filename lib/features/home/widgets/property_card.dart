@@ -49,12 +49,7 @@ class PropertyCard extends StatelessWidget {
                 width: 125.w,
                 height: 95.h,
                 color: AppColor.gray100,
-                child: Image.asset(
-                  property.image,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) =>
-                      const Icon(Icons.home, color: AppColor.gray400),
-                ),
+                child: _buildPropertyImage(),
               ),
             ),
             SizedBox(width: 12.w),
@@ -145,6 +140,39 @@ class PropertyCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildPropertyImage() {
+    if (property.image.startsWith('http')) {
+      return Image.network(
+        property.image,
+        fit: BoxFit.cover,
+        loadingBuilder: (context, child, loadingProgress) {
+          if (loadingProgress == null) return child;
+          return const Center(
+            child: SizedBox(
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: AppColor.authGreen,
+              ),
+            ),
+          );
+        },
+        errorBuilder: (context, error, stackTrace) =>
+            const Icon(Icons.home, color: AppColor.gray400),
+      );
+    }
+    if (property.image.isEmpty) {
+      return const Icon(Icons.home, color: AppColor.gray400);
+    }
+    return Image.asset(
+      property.image,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) =>
+          const Icon(Icons.home, color: AppColor.gray400),
     );
   }
 }

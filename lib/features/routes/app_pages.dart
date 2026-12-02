@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../all_properties/controllers/all_properties_controller.dart';
+import '../all_properties/screens/all_properties_screen.dart';
 import '../auth/screens/all_set_screen.dart';
 import '../auth/screens/forgot_password_screen.dart';
 import '../auth/screens/login_screen.dart';
@@ -68,6 +70,14 @@ class AppPages {
     GetPage(
       name: AppRoutes.propertyDetail,
       page: () => const PropertyDetailScreen(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: AppRoutes.allProperties,
+      page: () => const AllPropertiesScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut<AllPropertiesController>(() => AllPropertiesController());
+      }),
       transition: Transition.rightToLeft,
     ),
     GetPage(

@@ -145,4 +145,22 @@ class AppStrings {
   static const String savedProperties = 'saved_properties';
   static const String settings = 'settings';
   static const String logout = 'logout';
+
+  // All Properties & Filters
+  static const String allProperties = 'all_properties';
+  static const String rent = 'rent';
+  static const String filter = 'filter';
+  static const String resetFilters = 'reset_filters';
+  static const String sortBy = 'sort_by';
+  static const String newest = 'newest';
+  static const String priceLowToHigh = 'price_low_to_high';
+  static const String priceHighToLow = 'price_high_to_low';
+  static const String bedrooms = 'bedrooms';
+  static const String any = 'any';
+  static const String noPropertiesFound = 'no_properties_found';
+  static const String noPropertiesFoundDesc = 'no_properties_found_desc';
+  static const String somethingWentWrong = 'something_went_wrong';
+  static const String retry = 'retry';
+  static const String loading = 'loading';
+  static const String propertiesFound = 'properties_found';
 }

@@ -11,6 +11,7 @@ abstract class AppRoutes {
   static const String home = '/home';
   static const String search = '/search';
   static const String propertyDetail = '/property-detail';
+  static const String allProperties = '/all-properties';
   static const String sell = '/sell';
   static const String profile = '/profile';
 }

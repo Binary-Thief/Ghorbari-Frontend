@@ -70,7 +70,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                   InkWell(
-                    onTap: controller.onSearchTap,
+                    onTap: controller.openAllProperties,
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
