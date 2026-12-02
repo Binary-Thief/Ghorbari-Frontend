@@ -53,6 +53,9 @@ class SellController extends GetxController {
   final RxString selectedListedBy = 'Owner'.obs;
   final RxList<String> selectedFeatures = <String>[].obs;
   final RxBool isSubmitting = false.obs;
+  final RxnString editingPropertyId = RxnString();
+
+  bool get isEditMode => editingPropertyId.value != null;
 
   final List<Map<String, String>> purposeOptions = const [
     {'key': 'For Sale', 'labelKey': AppStrings.forSale},
@@ -149,7 +152,30 @@ class SellController extends GetxController {
     contactNameController = TextEditingController();
     contactPhoneController = TextEditingController();
     whatsappController = TextEditingController();
+
+    final args = Get.arguments;
+    if (args is PropertyModel) {
+      loadForEdit(args);
+    }
     AppLogger.info('SellController initialized');
+  }
+
+  void loadForEdit(PropertyModel property) {
+    editingPropertyId.value = property.id;
+    selectedPurpose.value = property.purpose;
+    selectedType.value = property.type;
+    titleController.text = property.title;
+    priceController.text = property.price.round().toString();
+    locationController.text = property.location;
+    areaController.text = property.sqft.toString();
+    bedsController.text = property.beds.toString();
+    bathsController.text = property.baths.toString();
+    floorLevelController.text = property.floorLevel;
+    descriptionController.text = property.description;
+    selectedFeatures.assignAll(property.features);
+    contactNameController.text = property.agentName;
+    contactPhoneController.text = property.agentPhone;
+    whatsappController.text = property.agentWhatsApp;
   }
 
   void selectPurpose(String purpose) {
@@ -269,7 +295,7 @@ class SellController extends GetxController {
   Future<void> submitListing() async {
     if (isSubmitting.value) return;
 
-    if (selectedImages.isEmpty) {
+    if (selectedImages.isEmpty && !isEditMode) {
       EasyLoading.showInfo(AppStrings.addAtLeastOnePhoto.tr);
       return;
     }
@@ -324,12 +350,29 @@ class SellController extends GetxController {
           .map((file) => MapEntry('images', file))
           .toList();
 
-      final ApiResponse response = await ApiClient.instance.postMultipart(
-        endpoint: ApiEndpoint.properties,
-        fields: fields,
-        files: fileParts,
-        debugTitle: 'Create Property Listing',
-      );
+      final ApiResponse response = isEditMode
+          ? (fileParts.isNotEmpty
+                ? await ApiClient.instance.patchMultipart(
+                    endpoint: ApiEndpoint.propertyDetail(
+                      editingPropertyId.value!,
+                    ),
+                    fields: fields,
+                    files: fileParts,
+                    debugTitle: 'Edit Property Listing',
+                  )
+                : await ApiClient.instance.patchData(
+                    endpoint: ApiEndpoint.propertyDetail(
+                      editingPropertyId.value!,
+                    ),
+                    body: fields,
+                    debugTitle: 'Edit Property Listing',
+                  ))
+          : await ApiClient.instance.postMultipart(
+              endpoint: ApiEndpoint.properties,
+              fields: fields,
+              files: fileParts,
+              debugTitle: 'Create Property Listing',
+            );
 
       if (response.success) {
         final PropertyModel? created = _parseCreatedProperty(response.data);

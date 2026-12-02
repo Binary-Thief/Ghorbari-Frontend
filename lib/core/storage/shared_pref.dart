@@ -63,41 +63,57 @@ class AppSharedPref {
   // save login data
   static Future<void> saveLoginData(Map<String, dynamic> response) async {
     final dynamic result = response['result'];
-    final dynamic data = result is Map ? result['data'] : null;
-    final dynamic user = data is Map ? data['user'] : null;
-    final dynamic token = data is Map ? data['token'] : null;
+    final dynamic data = response['data'] is Map
+        ? response['data']
+        : (result is Map ? result['data'] : null);
+    final dynamic user = data is Map
+        ? data['user']
+        : (response['user'] is Map ? response['user'] : null);
+    final dynamic token = data is Map
+        ? (data['token'] ?? data['tokens'])
+        : (response['tokens'] ?? response['token']);
 
-    // Prefer token from nested `data.token`, then `result.accessToken`, then top-level `accessToken`.
+    // Prefer token from nested `data.token`/`tokens`, `data.accessToken`, `result.accessToken`, or top-level `accessToken`.
     final String access = token is Map
         ? '${token['accessToken'] ?? ''}'.trim()
-        : (result is Map && result['accessToken'] != null
-              ? '${result['accessToken'] ?? ''}'.trim()
-              : '${response['accessToken'] ?? ''}'.trim());
+        : (data is Map && data['accessToken'] != null
+              ? '${data['accessToken'] ?? ''}'.trim()
+              : (result is Map && result['accessToken'] != null
+                    ? '${result['accessToken'] ?? ''}'.trim()
+                    : '${response['accessToken'] ?? ''}'.trim()));
 
-    // Prefer user id from nested `data.user`, then `result.firebase_uid`/`result.id`, then top-level fallbacks.
+    final String refreshVal = token is Map
+        ? '${token['refreshToken'] ?? ''}'.trim()
+        : (data is Map && data['refreshToken'] != null
+              ? '${data['refreshToken'] ?? ''}'.trim()
+              : '${response['refreshToken'] ?? ''}'.trim());
+
+    // Prefer user id from nested `data.user`, `user`, `result`, or top-level fallbacks.
     final String uid = user is Map
-        ? '${user['id'] ?? ''}'.trim()
+        ? '${user['id'] ?? user['_id'] ?? ''}'.trim()
         : (result is Map &&
                   (result['firebase_uid'] != null ||
                       result['id'] != null ||
                       result['userId'] != null)
               ? '${result['firebase_uid'] ?? result['id'] ?? result['userId'] ?? ''}'
+                    .trim()
               : '${response['firebase_uid'] ?? response['id'] ?? response['userId'] ?? ''}'
                     .trim());
 
-    if (access.isEmpty || uid.isEmpty) return;
+    if (access.isEmpty) return;
 
     await setString(accessToken, access);
-    await setString(
-      refreshToken,
-      token is Map ? '${token['refreshToken'] ?? ''}' : '',
-    );
+    if (refreshVal.isNotEmpty) {
+      await setString(refreshToken, refreshVal);
+    }
     await setString(
       refreshTokenExpiresAt,
       token is Map ? '${token['refreshTokenExpiresAt'] ?? ''}' : '',
     );
 
-    await setString(userId, uid);
+    if (uid.isNotEmpty) {
+      await setString(userId, uid);
+    }
     await setString(
       fullName,
       user is Map
@@ -156,6 +172,18 @@ class AppSharedPref {
   static String get mail => getString(email);
 
   static String get appTheme => getString(theme, defaultValue: 'SYSTEM');
+
+  static Future<void> updateTokens({
+    required String access,
+    String? refresh,
+  }) async {
+    if (access.trim().isNotEmpty) {
+      await setString(accessToken, access.trim());
+    }
+    if (refresh != null && refresh.trim().isNotEmpty) {
+      await setString(refreshToken, refresh.trim());
+    }
+  }
 
   // logout
   static Future<void> logout() async {

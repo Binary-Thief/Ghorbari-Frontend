@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../../../core/constants/colors.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/widgets/custom_buttons.dart';
+import '../../../core/widgets/custom_text_field.dart';
 import '../controllers/verify_email_controller.dart';
 import '../widgets/auth_back_button.dart';
 
@@ -130,6 +131,26 @@ class VerifyEmailScreen extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 24.h),
+              CustomTextField(
+                controller: controller.otpController,
+                hintText: AppStrings.enterOtpHint.tr,
+                keyboardType: TextInputType.number,
+                prefixIcon: const Icon(Icons.pin_outlined),
+              ),
+              SizedBox(height: 16.h),
+              Obx(
+                () => CustomButton(
+                  text: AppStrings.verifyOtp.tr,
+                  height: 50.h,
+                  radius: 25.r,
+                  color: AppColor.authGreen,
+                  textColor: AppColor.whiteColor,
+                  onPressed: controller.isLoading.value
+                      ? null
+                      : controller.onVerified,
+                ),
+              ),
+              SizedBox(height: 14.h),
               Obx(
                 () => CustomButton(
                   text: AppStrings.resendEmail.tr,
@@ -148,20 +169,6 @@ class VerifyEmailScreen extends StatelessWidget {
                   onPressed: controller.canResend.value
                       ? controller.resendEmail
                       : null,
-                ),
-              ),
-              SizedBox(height: 16.h),
-              // Helper to simulate verification for testing/demo
-              Center(
-                child: TextButton(
-                  onPressed: controller.onVerified,
-                  child: Text(
-                    'Simulate Email Verified (Demo)',
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      color: AppColor.gray400,
-                    ),
-                  ),
                 ),
               ),
               SizedBox(height: 20.h),

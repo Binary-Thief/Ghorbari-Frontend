@@ -9,6 +9,8 @@ import '../auth/screens/register_screen.dart';
 import '../auth/screens/reset_password_screen.dart';
 import '../auth/screens/verify_email_screen.dart';
 import '../bottom_nav/screens/main_nav_screen.dart';
+import '../notifications/controllers/notification_controller.dart';
+import '../notifications/screens/notifications_screen.dart';
 import '../onboarding/screens/onboarding_screen.dart';
 import '../profile/screens/profile_screen.dart';
 import '../property_detail/screens/property_detail_screen.dart';
@@ -88,6 +90,14 @@ class AppPages {
     GetPage(
       name: AppRoutes.profile,
       page: () => const ProfileScreen(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: AppRoutes.notifications,
+      page: () => const NotificationsScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut<NotificationController>(() => NotificationController());
+      }),
       transition: Transition.rightToLeft,
     ),
   ];

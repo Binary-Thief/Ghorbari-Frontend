@@ -1,104 +1,96 @@
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constants/images.dart';
+import '../../../core/api/api_client.dart';
+import '../../../core/api/api_endpoints.dart';
+import '../../../core/localization/app_strings.dart';
 import '../../../core/logger/app_logger.dart';
+import '../../../core/storage/shared_pref.dart';
 import '../../routes/app_routes.dart';
 import '../models/property_model.dart';
 
 class HomeController extends GetxController {
+  final ApiClient _apiClient = ApiClient.instance;
+
   final RxInt currentBannerIndex = 0.obs;
   final RxString selectedCategory = 'Buy'.obs;
-  final RxInt unreadNotifications = 1.obs;
+  final RxInt unreadNotifications = 0.obs;
+  final RxBool isLoading = false.obs;
 
   final RxList<PropertyModel> featuredProperties = <PropertyModel>[].obs;
 
   @override
   void onInit() {
     super.onInit();
-    _loadSampleProperties();
     AppLogger.info('HomeController initialized');
+    fetchFeaturedProperties();
+    fetchUnreadNotificationCount();
   }
 
-  void _loadSampleProperties() {
-    featuredProperties.assignAll([
-      PropertyModel(
-        id: 'prop-1',
-        title: 'Modern Duplex House',
-        type: 'House',
-        purpose: 'For Sale',
-        price: 8500000,
-        formattedPrice: '৳ 85,00,000',
-        location: 'Dhanmondi, Dhaka',
-        beds: 3,
-        baths: 2,
-        sqft: 1350,
-        description:
-            'A beautiful duplex house in Dhanmondi with modern design, spacious rooms and a peaceful environment. Close to top schools and shopping centers.',
-        image: AppImages.onboarding1,
-        images: [
-          AppImages.onboarding1,
-          AppImages.onboarding2,
-          AppImages.onboarding3,
-        ],
-        features: const [
-          'Parking',
-          'Lift',
-          'Garden',
-          'Gated Community',
-          'Air Condition',
-          'Security',
-        ],
-        isFavorite: false,
-      ),
-      PropertyModel(
-        id: 'prop-2',
-        title: 'Luxury Gulshan Villa',
-        type: 'Duplex',
-        purpose: 'For Sale',
-        price: 12500000,
-        formattedPrice: '৳ 1,25,00,000',
-        location: 'Gulshan, Dhaka',
-        beds: 4,
-        baths: 3,
-        sqft: 2400,
-        description:
-            'A beautiful duplex house in Gulshan with modern design, spacious rooms and a peaceful environment.',
-        image: AppImages.onboarding1,
-        images: [
-          AppImages.onboarding1,
-          AppImages.onboarding2,
-          AppImages.onboarding3,
-        ],
-        features: const [
-          'Parking',
-          'Gated Community',
-          'Air Condition',
-          'Security',
-        ],
-        isFavorite: true,
-      ),
-      PropertyModel(
-        id: 'prop-3',
-        title: 'Premium Banani Apartment',
-        type: 'Apartment',
-        purpose: 'For Rent',
-        price: 75000,
-        formattedPrice: '৳ 75,000/mo',
-        location: 'Banani, Dhaka',
-        beds: 3,
-        baths: 3,
-        sqft: 1850,
-        description:
-            'Exquisite high-rise apartment in Banani offering panoramic city views and 24/7 power backup.',
-        image: AppImages.onboarding1,
-        images: [
-          AppImages.onboarding1,
-          AppImages.onboarding2,
-        ],
-        features: const ['Lift', 'Parking', 'Security', 'Air Condition'],
-        isFavorite: false,
-      ),
-    ]);
+  Future<void> fetchFeaturedProperties() async {
+    isLoading.value = true;
+    AppLogger.info('Fetching featured properties');
+
+    try {
+      final response = await _apiClient.getData(
+        endpoint: ApiEndpoint.featuredProperties,
+        debugTitle: 'Fetch Featured Properties',
+      );
+
+      if (response.success) {
+        final List<dynamic> rawList = _extractList(response.data);
+        final items = rawList
+            .whereType<Map<String, dynamic>>()
+            .map(PropertyModel.fromJson)
+            .toList();
+        featuredProperties.assignAll(items);
+        AppLogger.success('Loaded ${items.length} featured properties');
+      } else {
+        AppLogger.error(
+          'Failed to fetch featured properties (${response.statusCode}): ${response.message}',
+        );
+      }
+    } catch (e, stackTrace) {
+      AppLogger.error('Unexpected error fetching featured properties', e, stackTrace);
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> fetchUnreadNotificationCount() async {
+    if (!AppSharedPref.hasValidSession) return;
+    try {
+      final response = await _apiClient.getData(
+        endpoint: ApiEndpoint.notifications,
+        query: {'page': 1, 'limit': 1},
+        debugTitle: 'Fetch Unread Notification Count',
+      );
+      if (response.success && response.data is Map) {
+        final dynamic data = response.data['data'] ?? response.data;
+        if (data is Map && data['unreadCount'] is num) {
+          unreadNotifications.value = (data['unreadCount'] as num).toInt();
+        } else if (response.data['unreadCount'] is num) {
+          unreadNotifications.value =
+              (response.data['unreadCount'] as num).toInt();
+        }
+      }
+    } catch (e) {
+      AppLogger.debug('Unread notification count fetch skipped: $e');
+    }
+  }
+
+  List<dynamic> _extractList(dynamic data) {
+    if (data is List) return data;
+    if (data is Map) {
+      if (data['data'] is List) return data['data'] as List;
+      if (data['properties'] is List) return data['properties'] as List;
+      if (data['result'] is Map) {
+        final result = data['result'] as Map;
+        if (result['data'] is List) return result['data'] as List;
+        if (result['properties'] is List) return result['properties'] as List;
+      }
+    }
+    return const [];
   }
 
   void selectCategory(String category) {
@@ -110,14 +102,38 @@ class HomeController extends GetxController {
     currentBannerIndex.value = index;
   }
 
-  void toggleFavorite(String id) {
+  Future<void> toggleFavorite(String id) async {
     final index = featuredProperties.indexWhere((p) => p.id == id);
-    if (index != -1) {
-      final current = featuredProperties[index];
-      featuredProperties[index] = current.copyWith(
-        isFavorite: !current.isFavorite,
+    if (index == -1) return;
+
+    final previous = featuredProperties[index];
+    featuredProperties[index] = previous.copyWith(
+      isFavorite: !previous.isFavorite,
+    );
+    AppLogger.info('Toggled favorite for $id to ${!previous.isFavorite}');
+
+    try {
+      final response = await _apiClient.postData(
+        endpoint: ApiEndpoint.toggleFavoriteProperty(id),
+        debugTitle: 'Home Toggle Favorite ($id)',
       );
-      AppLogger.info('Toggled favorite for $id to ${!current.isFavorite}');
+      if (!response.success) {
+        final currentIdx = featuredProperties.indexWhere((p) => p.id == id);
+        if (currentIdx != -1) {
+          featuredProperties[currentIdx] = previous;
+        }
+        AppLogger.error(
+          'Home toggle favorite failed (${response.statusCode}): ${response.message}',
+        );
+        EasyLoading.showError(AppStrings.somethingWentWrong.tr);
+      }
+    } catch (e, stackTrace) {
+      final currentIdx = featuredProperties.indexWhere((p) => p.id == id);
+      if (currentIdx != -1) {
+        featuredProperties[currentIdx] = previous;
+      }
+      AppLogger.error('Home toggle favorite exception', e, stackTrace);
+      EasyLoading.showError(AppStrings.somethingWentWrong.tr);
     }
   }
 
@@ -144,6 +160,7 @@ class HomeController extends GetxController {
   }
 
   void onNotificationTap() {
-    AppLogger.info('Notification clicked');
+    AppLogger.info('Opening notifications screen');
+    Get.toNamed(AppRoutes.notifications);
   }
 }

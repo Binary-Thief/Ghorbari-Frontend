@@ -223,6 +223,33 @@ class AppTranslations extends Translations {
           AppStrings.listingSubmittedSuccess: 'Your property has been listed successfully!',
           AppStrings.maxPhotosReached: 'You can upload up to 8 photos',
           AppStrings.imageTooLarge: 'Image must be smaller than 10 MB',
+
+          // Auth OTP, Profile Actions & Notifications
+          AppStrings.termsRequiredMsg:
+              'Please agree to the Terms & Conditions and Privacy Policy',
+          AppStrings.otpSentSuccess: 'Verification OTP sent successfully',
+          AppStrings.enterOtpHint: 'Enter verification OTP',
+          AppStrings.verifyOtp: 'Verify OTP',
+          AppStrings.sendOtp: 'Send OTP',
+          AppStrings.passwordRequirementsMsg:
+              'Please satisfy all password conditions before submitting.',
+          AppStrings.googleSignInUnavailable:
+              'Google Sign-In requires a Google ID token configuration',
+          AppStrings.editProfile: 'Edit Profile',
+          AppStrings.saveChanges: 'Save Changes',
+          AppStrings.profileUpdatedSuccess: 'Profile updated successfully',
+          AppStrings.changePassword: 'Change Password',
+          AppStrings.currentPassword: 'Current Password',
+          AppStrings.passwordChangedSuccess: 'Password changed successfully',
+          AppStrings.verifyPhone: 'Verify Phone',
+          AppStrings.phoneVerifiedSuccess: 'Phone verified successfully',
+          AppStrings.propertyUpdatedSuccess: 'Property updated successfully',
+          AppStrings.propertyDeletedSuccess: 'Property deleted successfully',
+          AppStrings.edit: 'Edit',
+          AppStrings.delete: 'Delete',
+          AppStrings.notifications: 'Notifications',
+          AppStrings.markAllRead: 'Mark all read',
+          AppStrings.noNotifications: 'No notifications yet',
         },
         'bn_BD': {
           AppStrings.appName: 'ঘরবাড়ি',
@@ -443,6 +470,33 @@ class AppTranslations extends Translations {
           AppStrings.listingSubmittedSuccess: 'আপনার প্রপার্টি সফলভাবে তালিকাভুক্ত হয়েছে!',
           AppStrings.maxPhotosReached: 'সর্বোচ্চ ৮টি ছবি আপলোড করা যাবে',
           AppStrings.imageTooLarge: 'ছবির আকার ১০ এমবি-এর কম হতে হবে',
+
+          // Auth OTP, Profile Actions & Notifications
+          AppStrings.termsRequiredMsg:
+              'অনুগ্রহ করে শর্তাবলী এবং গোপনীয়তা নীতিতে সম্মত হন',
+          AppStrings.otpSentSuccess: 'ভেরিফিকেশন ওটিপি সফলভাবে পাঠানো হয়েছে',
+          AppStrings.enterOtpHint: 'ভেরিফিকেশন ওটিপি লিখুন',
+          AppStrings.verifyOtp: 'ওটিপি যাচাই করুন',
+          AppStrings.sendOtp: 'ওটিপি পাঠান',
+          AppStrings.passwordRequirementsMsg:
+              'অনুগ্রহ করে পাসওয়ার্ডের সব শর্ত পূরণ করুন।',
+          AppStrings.googleSignInUnavailable:
+              'গুগল সাইন-ইন কনফিগারেশন প্রয়োজন',
+          AppStrings.editProfile: 'প্রোফাইল সম্পাদনা',
+          AppStrings.saveChanges: 'পরিবর্তন সংরক্ষণ করুন',
+          AppStrings.profileUpdatedSuccess: 'প্রোফাইল সফলভাবে আপডেট হয়েছে',
+          AppStrings.changePassword: 'পাসওয়ার্ড পরিবর্তন',
+          AppStrings.currentPassword: 'বর্তমান পাসওয়ার্ড',
+          AppStrings.passwordChangedSuccess: 'পাসওয়ার্ড সফলভাবে পরিবর্তিত হয়েছে',
+          AppStrings.verifyPhone: 'ফোন যাচাই করুন',
+          AppStrings.phoneVerifiedSuccess: 'ফোন নম্বর সফলভাবে যাচাই হয়েছে',
+          AppStrings.propertyUpdatedSuccess: 'প্রপার্টি সফলভাবে আপডেট হয়েছে',
+          AppStrings.propertyDeletedSuccess: 'প্রপার্টি সফলভাবে মুছে ফেলা হয়েছে',
+          AppStrings.edit: 'সম্পাদনা',
+          AppStrings.delete: 'মুছুন',
+          AppStrings.notifications: 'নোটিফিকেশন',
+          AppStrings.markAllRead: 'সব পঠিত করুন',
+          AppStrings.noNotifications: 'কোনো নোটিফিকেশন নেই',
         },
       };
 }

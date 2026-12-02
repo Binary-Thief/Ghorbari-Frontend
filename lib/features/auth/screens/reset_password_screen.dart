@@ -48,6 +48,16 @@ class ResetPasswordScreen extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 24.h),
+                CustomTextField(
+                  controller: controller.otpController,
+                  hintText: AppStrings.enterOtpHint.tr,
+                  keyboardType: TextInputType.number,
+                  prefixIcon: const Icon(Icons.pin_outlined),
+                  validator: (val) => val == null || val.trim().length < 4
+                      ? AppStrings.enterOtpHint.tr
+                      : null,
+                ),
+                SizedBox(height: 12.h),
                 Obx(
                   () => CustomTextField(
                     controller: controller.newPasswordController,

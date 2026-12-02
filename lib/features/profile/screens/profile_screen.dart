@@ -6,6 +6,7 @@ import '../../../core/constants/colors.dart';
 import '../../../core/font/font.dart';
 import '../../../core/localization/app_strings.dart';
 import '../controllers/profile_controller.dart';
+import '../widgets/profile_action_sheets.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -46,57 +47,94 @@ class ProfileScreen extends StatelessWidget {
                     width: 1.w,
                   ),
                 ),
-                child: Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 30.r,
-                      backgroundColor: AppColor.authGreenLight,
-                      child: Text(
-                        'R',
-                        style: AppFont.style(
-                          fontSize: 22.sp,
-                          fontWeight: FontWeight.w700,
+                child: Obx(
+                  () => Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 30.r,
+                        backgroundColor: AppColor.authGreenLight,
+                        backgroundImage:
+                            controller.profilePhoto.value.startsWith('http')
+                                ? NetworkImage(controller.profilePhoto.value)
+                                : null,
+                        child: controller.profilePhoto.value.startsWith('http')
+                            ? null
+                            : Text(
+                                controller.userName.value.isNotEmpty
+                                    ? controller.userName.value[0].toUpperCase()
+                                    : 'U',
+                                style: AppFont.style(
+                                  fontSize: 22.sp,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColor.authGreen,
+                                ),
+                              ),
+                      ),
+                      SizedBox(width: 14.w),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              controller.userName.value,
+                              style: AppFont.style(
+                                fontSize: 17.sp,
+                                fontWeight: FontWeight.w700,
+                                color: AppColor.brandNavy,
+                              ),
+                            ),
+                            SizedBox(height: 2.h),
+                            Text(
+                              controller.userEmail.value,
+                              style: AppFont.style(
+                                fontSize: 13.sp,
+                                color: AppColor.gray500,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () =>
+                            ProfileActionSheets.showEditProfile(controller),
+                        icon: Icon(
+                          Icons.edit_outlined,
+                          size: 20.sp,
                           color: AppColor.authGreen,
                         ),
                       ),
-                    ),
-                    SizedBox(width: 14.w),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            controller.userName.value,
-                            style: AppFont.style(
-                              fontSize: 17.sp,
-                              fontWeight: FontWeight.w700,
-                              color: AppColor.brandNavy,
-                            ),
-                          ),
-                          SizedBox(height: 2.h),
-                          Text(
-                            controller.userEmail.value,
-                            style: AppFont.style(
-                              fontSize: 13.sp,
-                              color: AppColor.gray500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
               SizedBox(height: 24.h),
               _buildMenuItem(
                 icon: Icons.holiday_village_outlined,
                 title: AppStrings.myProperties.tr,
-                onTap: () {},
+                onTap: () => ProfileActionSheets.showPropertyListSheet(
+                  controller: controller,
+                  title: AppStrings.myProperties.tr,
+                  isFavorites: false,
+                ),
               ),
               _buildMenuItem(
                 icon: Icons.favorite_border_rounded,
                 title: AppStrings.savedProperties.tr,
-                onTap: () {},
+                onTap: () => ProfileActionSheets.showPropertyListSheet(
+                  controller: controller,
+                  title: AppStrings.savedProperties.tr,
+                  isFavorites: true,
+                ),
+              ),
+              _buildMenuItem(
+                icon: Icons.verified_user_outlined,
+                title: AppStrings.verifyPhone.tr,
+                onTap: () => ProfileActionSheets.showVerifyPhone(controller),
+              ),
+              _buildMenuItem(
+                icon: Icons.lock_outline_rounded,
+                title: AppStrings.changePassword.tr,
+                onTap: () => ProfileActionSheets.showChangePassword(controller),
               ),
               Obx(
                 () => _buildMenuItem(

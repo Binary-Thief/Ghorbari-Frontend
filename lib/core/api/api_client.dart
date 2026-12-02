@@ -36,6 +36,76 @@ class ApiClient {
   final Duration uploadTimeout = Duration(minutes: 5);
 
   bool _isLoggingOut = false;
+  Completer<bool>? _refreshCompleter;
+
+  /// System health check (GET /health)
+  Future<ApiResponse> checkHealth() {
+    return getData(
+      endpoint: ApiEndpoint.health,
+      withToken: false,
+      debugTitle: 'System Health Check',
+    );
+  }
+
+  /// Rotate access + refresh token pair (POST /auth/refresh)
+  Future<bool> refreshAccessToken() async {
+    final String currentRefresh = AppSharedPref.refresh.trim();
+    if (currentRefresh.isEmpty) return false;
+
+    if (_refreshCompleter != null) {
+      return _refreshCompleter!.future;
+    }
+
+    _refreshCompleter = Completer<bool>();
+    try {
+      final response = await _client
+          .post(
+            _uri(ApiEndpoint.refreshToken, null),
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+            },
+            body: jsonEncode({'refreshToken': currentRefresh}),
+          )
+          .timeout(timeout);
+
+      final dynamic data = _decode(response.body);
+      if (response.statusCode >= 200 &&
+          response.statusCode < 300 &&
+          data is Map<String, dynamic>) {
+        final dynamic inner = data['data'] is Map ? data['data'] : data;
+        final dynamic tokenObj = inner is Map
+            ? (inner['token'] ?? inner['tokens'] ?? inner)
+            : null;
+        final String newAccess = tokenObj is Map
+            ? '${tokenObj['accessToken'] ?? ''}'.trim()
+            : '';
+        final String newRefresh = tokenObj is Map
+            ? '${tokenObj['refreshToken'] ?? ''}'.trim()
+            : '';
+
+        if (newAccess.isNotEmpty) {
+          await AppSharedPref.updateTokens(
+            access: newAccess,
+            refresh: newRefresh.isNotEmpty ? newRefresh : null,
+          );
+          AppLogger.success('Access token refreshed successfully');
+          _refreshCompleter!.complete(true);
+          return true;
+        }
+      }
+
+      AppLogger.warning('Token refresh failed (${response.statusCode})');
+      _refreshCompleter!.complete(false);
+      return false;
+    } catch (e) {
+      AppLogger.error('Token refresh exception', e);
+      _refreshCompleter!.complete(false);
+      return false;
+    } finally {
+      _refreshCompleter = null;
+    }
+  }
 
   Future<http.Response> downloadBytes({
     required String endpoint,
@@ -458,15 +528,39 @@ class ApiClient {
     final message = _message(data);
 
     if (_isSessionExpired(response.statusCode, message)) {
-      await _handleSessionExpired();
+      final String url = response.request?.url.toString() ?? '';
+      final bool isAuthEndpoint =
+          url.contains('/auth/login') ||
+          url.contains('/auth/register') ||
+          url.contains('/auth/refresh') ||
+          url.contains('/auth/logout') ||
+          url.contains('/auth/verify-email') ||
+          url.contains('/auth/forgot-password') ||
+          url.contains('/auth/reset-password');
+
+      if (!isAuthEndpoint && response.statusCode == 401) {
+        final bool refreshed = await refreshAccessToken();
+        if (refreshed) {
+          final retried = await _retryRequest(response.request);
+          if (retried != null) {
+            return _handleResponse(retried, debugTitle: debugTitle);
+          }
+        }
+      }
+
+      if (!isAuthEndpoint) {
+        await _handleSessionExpired();
+      }
       final apiResponse = ApiResponse(
         success: false,
         statusCode: response.statusCode,
         data: data,
-        message: 'Session expired. Please login again.',
+        message: isAuthEndpoint
+            ? message
+            : 'Session expired. Please login again.',
       );
       AppLogger.apiResponse(
-        endpoint: response.request?.url.toString() ?? '',
+        endpoint: url,
         success: false,
         data: data,
         message: apiResponse.message,
@@ -567,6 +661,23 @@ class ApiClient {
       title: debugTitle,
     );
     return response;
+  }
+
+  Future<http.Response?> _retryRequest(http.BaseRequest? original) async {
+    if (original is! http.Request) return null;
+    try {
+      final retryReq = http.Request(original.method, original.url)
+        ..headers.addAll(original.headers)
+        ..bodyBytes = original.bodyBytes;
+      if (AppSharedPref.bearerToken.isNotEmpty) {
+        retryReq.headers['Authorization'] = AppSharedPref.bearerToken;
+      }
+      final streamed = await _client.send(retryReq).timeout(timeout);
+      return await http.Response.fromStream(streamed);
+    } catch (e) {
+      AppLogger.debug('Retry request after token refresh failed: $e');
+      return null;
+    }
   }
 
   void close() => _client.close();

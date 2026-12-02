@@ -218,4 +218,28 @@ class AppStrings {
   static const String listingSubmittedSuccess = 'listing_submitted_success';
   static const String maxPhotosReached = 'max_photos_reached';
   static const String imageTooLarge = 'image_too_large';
+
+  // Auth OTP, Profile Actions & Notifications
+  static const String termsRequiredMsg = 'terms_required_msg';
+  static const String otpSentSuccess = 'otp_sent_success';
+  static const String enterOtpHint = 'enter_otp_hint';
+  static const String verifyOtp = 'verify_otp';
+  static const String sendOtp = 'send_otp';
+  static const String passwordRequirementsMsg = 'password_requirements_msg';
+  static const String googleSignInUnavailable = 'google_sign_in_unavailable';
+  static const String editProfile = 'edit_profile';
+  static const String saveChanges = 'save_changes';
+  static const String profileUpdatedSuccess = 'profile_updated_success';
+  static const String changePassword = 'change_password';
+  static const String currentPassword = 'current_password';
+  static const String passwordChangedSuccess = 'password_changed_success';
+  static const String verifyPhone = 'verify_phone';
+  static const String phoneVerifiedSuccess = 'phone_verified_success';
+  static const String propertyUpdatedSuccess = 'property_updated_success';
+  static const String propertyDeletedSuccess = 'property_deleted_success';
+  static const String edit = 'edit';
+  static const String delete = 'delete';
+  static const String notifications = 'notifications';
+  static const String markAllRead = 'mark_all_read';
+  static const String noNotifications = 'no_notifications';
 }
