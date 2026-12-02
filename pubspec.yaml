@@ -38,6 +38,9 @@ dependencies:
   get: ^4.6.6
   flutter_easyloading: ^3.0.5
   google_fonts: ^6.2.1
+  http: ^1.2.2
+  http_parser: ^4.1.2
+  shared_preferences: ^2.3.3
 
 dev_dependencies:
   flutter_test:

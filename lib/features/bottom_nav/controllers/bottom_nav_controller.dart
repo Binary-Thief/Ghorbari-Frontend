@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+
 import '../../../core/logger/app_logger.dart';
 
 class BottomNavController extends GetxController {
@@ -11,6 +12,5 @@ class BottomNavController extends GetxController {
 
   void goToHome() => changeIndex(0);
   void goToSell() => changeIndex(1);
-  void goToSearch() => changeIndex(2);
-  void goToProfile() => changeIndex(3);
+  void goToProfile() => changeIndex(2);
 }

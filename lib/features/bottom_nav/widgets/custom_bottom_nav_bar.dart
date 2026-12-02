@@ -10,10 +10,7 @@ import '../controllers/bottom_nav_controller.dart';
 class CustomBottomNavBar extends StatelessWidget {
   final BottomNavController controller;
 
-  const CustomBottomNavBar({
-    super.key,
-    required this.controller,
-  });
+  const CustomBottomNavBar({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -21,10 +18,7 @@ class CustomBottomNavBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColor.whiteColor,
         border: Border(
-          top: BorderSide(
-            color: AppColor.gray200,
-            width: 1.w,
-          ),
+          top: BorderSide(color: AppColor.gray200, width: 1.w),
         ),
         boxShadow: [
           BoxShadow(
@@ -38,40 +32,33 @@ class CustomBottomNavBar extends StatelessWidget {
         top: false,
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-          child: Obx(
-            () {
-              final int currentIndex = controller.currentIndex.value;
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  _buildNavItem(
-                    index: 0,
-                    currentIndex: currentIndex,
-                    icon: Icons.home_rounded,
-                    label: AppStrings.navHome.tr,
-                  ),
-                  _buildNavItem(
-                    index: 1,
-                    currentIndex: currentIndex,
-                    icon: Icons.local_offer_outlined,
-                    label: AppStrings.navSell.tr,
-                  ),
-                  _buildNavItem(
-                    index: 2,
-                    currentIndex: currentIndex,
-                    icon: Icons.search_rounded,
-                    label: AppStrings.navSearch.tr,
-                  ),
-                  _buildNavItem(
-                    index: 3,
-                    currentIndex: currentIndex,
-                    icon: Icons.person_outline_rounded,
-                    label: AppStrings.navProfile.tr,
-                  ),
-                ],
-              );
-            },
-          ),
+          child: Obx(() {
+            final int currentIndex = controller.currentIndex.value;
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                _buildNavItem(
+                  index: 0,
+                  currentIndex: currentIndex,
+                  icon: Icons.home_rounded,
+                  label: AppStrings.navHome.tr,
+                ),
+                _buildNavItem(
+                  index: 1,
+                  currentIndex: currentIndex,
+                  icon: Icons.local_offer_outlined,
+                  label: AppStrings.navSell.tr,
+                ),
+
+                _buildNavItem(
+                  index: 2,
+                  currentIndex: currentIndex,
+                  icon: Icons.person_outline_rounded,
+                  label: AppStrings.navProfile.tr,
+                ),
+              ],
+            );
+          }),
         ),
       ),
     );
