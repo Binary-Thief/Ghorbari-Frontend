@@ -18,6 +18,7 @@ class CustomTextField extends StatelessWidget {
   final FocusNode? focusNode;
   final bool enabled;
   final double radius;
+  final int maxLines;
 
   const CustomTextField({
     super.key,
@@ -34,6 +35,7 @@ class CustomTextField extends StatelessWidget {
     this.focusNode,
     this.enabled = true,
     this.radius = 12,
+    this.maxLines = 1,
   });
 
   @override
@@ -44,6 +46,7 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       focusNode: focusNode,
       obscureText: obscureText,
+      maxLines: obscureText ? 1 : maxLines,
       keyboardType: keyboardType,
       textInputAction: textInputAction,
       validator: validator,
