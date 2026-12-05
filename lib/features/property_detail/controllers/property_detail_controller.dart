@@ -107,7 +107,11 @@ class PropertyDetailController extends GetxController {
         AppLogger.error(
           'Detail toggle favorite failed (${response.statusCode}): ${response.message}',
         );
-        EasyLoading.showError(AppStrings.somethingWentWrong.tr);
+        EasyLoading.showError(
+          response.message.isNotEmpty
+              ? response.message
+              : AppStrings.somethingWentWrong.tr,
+        );
       }
     } catch (e, stackTrace) {
       isFavorite.value = previous;
@@ -138,7 +142,11 @@ class PropertyDetailController extends GetxController {
         EasyLoading.showSuccess(AppStrings.propertyUpdatedSuccess.tr);
         return true;
       }
-      EasyLoading.showError(AppStrings.somethingWentWrong.tr);
+      EasyLoading.showError(
+        response.message.isNotEmpty
+            ? response.message
+            : AppStrings.somethingWentWrong.tr,
+      );
       return false;
     } catch (e, stackTrace) {
       AppLogger.error('Error updating property', e, stackTrace);
@@ -164,7 +172,11 @@ class PropertyDetailController extends GetxController {
         Get.back(result: true);
         return true;
       }
-      EasyLoading.showError(AppStrings.somethingWentWrong.tr);
+      EasyLoading.showError(
+        response.message.isNotEmpty
+            ? response.message
+            : AppStrings.somethingWentWrong.tr,
+      );
       return false;
     } catch (e, stackTrace) {
       AppLogger.error('Error deleting property', e, stackTrace);

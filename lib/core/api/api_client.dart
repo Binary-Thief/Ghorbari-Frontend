@@ -596,10 +596,30 @@ class ApiClient {
 
   String _message(dynamic data) {
     if (data is Map) {
+      final errors = data['errors'];
+      if (errors is List && errors.isNotEmpty) {
+        final List<String> messages = [];
+        for (final item in errors) {
+          String text = '';
+          if (item is Map && item['message'] != null) {
+            text = item['message'].toString().trim();
+          } else if (item != null) {
+            text = item.toString().trim();
+          }
+          if (text.isNotEmpty && !messages.contains(text)) {
+            messages.add(text);
+          }
+        }
+        if (messages.isNotEmpty) {
+          return messages.join('\n');
+        }
+      }
+
       final message = data['message'];
       if (message is List) return message.map((e) => e.toString()).join('\n');
-      return message?.toString() ??
-          data['error']?.toString() ??
+      final String? trimmed = message?.toString().trim();
+      if (trimmed != null && trimmed.isNotEmpty) return trimmed;
+      return data['error']?.toString() ??
           data['detail']?.toString() ??
           'Something went wrong';
     }

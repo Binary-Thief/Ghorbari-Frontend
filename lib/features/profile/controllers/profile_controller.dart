@@ -328,7 +328,11 @@ class ProfileController extends GetxController {
         myProperties.removeWhere((p) => p.id == id);
         EasyLoading.showSuccess(AppStrings.propertyDeletedSuccess.tr);
       } else {
-        EasyLoading.showError(AppStrings.somethingWentWrong.tr);
+        EasyLoading.showError(
+          response.message.isNotEmpty
+              ? response.message
+              : AppStrings.somethingWentWrong.tr,
+        );
       }
     } catch (e, stackTrace) {
       AppLogger.error('Error deleting my property', e, stackTrace);

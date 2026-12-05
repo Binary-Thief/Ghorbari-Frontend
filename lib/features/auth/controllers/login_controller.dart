@@ -107,7 +107,11 @@ class LoginController extends GetxController {
         AppLogger.error(
           'Google sign-in failed (${response.statusCode}): ${response.message}',
         );
-        EasyLoading.showError(AppStrings.somethingWentWrong.tr);
+        EasyLoading.showError(
+          response.message.isNotEmpty
+              ? response.message
+              : AppStrings.somethingWentWrong.tr,
+        );
       }
     } catch (e, stackTrace) {
       AppLogger.error('Unexpected Google sign-in error', e, stackTrace);

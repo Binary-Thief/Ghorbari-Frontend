@@ -388,7 +388,11 @@ class SellController extends GetxController {
           'Create listing failed (${response.statusCode}): ${response.message}',
         );
         EasyLoading.dismiss();
-        EasyLoading.showError(AppStrings.somethingWentWrong.tr);
+        EasyLoading.showError(
+          response.message.isNotEmpty
+              ? response.message
+              : AppStrings.somethingWentWrong.tr,
+        );
       }
     } catch (e, stackTrace) {
       AppLogger.error('Unexpected error creating listing', e, stackTrace);
