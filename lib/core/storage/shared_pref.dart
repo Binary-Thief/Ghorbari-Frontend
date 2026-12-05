@@ -17,6 +17,7 @@ class AppSharedPref {
   }
 
   // keys
+  static const String onboardingSeen = 'onboarding_seen';
   static const String isLogin = 'is_login';
   static const String accessToken = 'access_token';
   static const String refreshToken = 'refresh_token';
@@ -143,16 +144,20 @@ class AppSharedPref {
       isPhoneVerified,
       user is Map ? user['isPhoneVerified'] == true : false,
     );
+    await setBool(onboardingSeen, true);
     await setBool(isLogin, true);
   }
 
   // easy access
+  static bool get hasSeenOnboarding => getBool(onboardingSeen);
+
+  static Future<bool> markOnboardingSeen() => setBool(onboardingSeen, true);
+
   static bool get loggedIn => getBool(isLogin);
 
   static String get token => getString(accessToken);
 
-  static bool get hasValidSession =>
-      loggedIn && token.trim().isNotEmpty && id.trim().isNotEmpty;
+  static bool get hasValidSession => loggedIn && token.trim().isNotEmpty;
 
   static String get bearerToken {
     if (token.isEmpty) return '';

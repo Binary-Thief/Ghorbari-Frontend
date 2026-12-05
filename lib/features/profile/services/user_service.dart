@@ -32,7 +32,7 @@ class UserService {
       return _apiClient.patchMultipart(
         endpoint: ApiEndpoint.userMe,
         fields: fields,
-        files: [MapEntry('photo', photo)],
+        files: [MapEntry('profilePhoto', photo)],
         debugTitle: 'Update User Profile (Multipart)',
       );
     }

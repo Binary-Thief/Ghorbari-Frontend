@@ -36,7 +36,7 @@ class AuthService {
       withToken: false,
       body: {
         'email': email,
-        'otp': otp,
+        'code': otp,
       },
       debugTitle: 'Auth Verify Email',
     );
@@ -114,10 +114,18 @@ class AuthService {
       withToken: false,
       body: {
         'email': email,
-        'otp': otp,
+        'code': otp,
         'newPassword': newPassword,
       },
       debugTitle: 'Auth Reset Password',
+    );
+  }
+
+  Future<ApiResponse> getMe() {
+    return _apiClient.getData(
+      endpoint: ApiEndpoint.authMe,
+      withToken: true,
+      debugTitle: 'Auth Get Me',
     );
   }
 
@@ -138,8 +146,7 @@ class AuthService {
       endpoint: ApiEndpoint.verifyPhoneOtp,
       withToken: true,
       body: {
-        'phone': phone,
-        'otp': otp,
+        'code': otp,
       },
       debugTitle: 'Auth Verify Phone OTP',
     );

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../../../core/localization/app_strings.dart';
 import '../../../core/logger/app_logger.dart';
+import '../../../core/storage/shared_pref.dart';
 import '../../routes/app_routes.dart';
 import '../models/onboarding_item_model.dart';
 
@@ -88,7 +89,8 @@ class OnboardingController extends GetxController {
     );
   }
 
-  void getStarted() {
+  Future<void> getStarted() async {
+    await AppSharedPref.markOnboardingSeen();
     AppLogger.success('Onboarding completed, navigating to login');
     Get.offAllNamed(AppRoutes.login);
   }

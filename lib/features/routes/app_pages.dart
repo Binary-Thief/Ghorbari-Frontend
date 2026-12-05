@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../../../core/storage/shared_pref.dart';
 import '../all_properties/controllers/all_properties_controller.dart';
 import '../all_properties/screens/all_properties_screen.dart';
 import '../auth/screens/all_set_screen.dart';
@@ -21,7 +22,15 @@ import 'app_routes.dart';
 class AppPages {
   AppPages._();
 
-  static const String initial = AppRoutes.onboarding;
+  static String get initial {
+    if (AppSharedPref.hasValidSession) {
+      return AppRoutes.home;
+    }
+    if (AppSharedPref.hasSeenOnboarding) {
+      return AppRoutes.login;
+    }
+    return AppRoutes.onboarding;
+  }
 
   static final List<GetPage> routes = [
     GetPage(
