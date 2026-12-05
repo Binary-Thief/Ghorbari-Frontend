@@ -2,7 +2,7 @@ class ApiEndpoint {
   ApiEndpoint._();
 
   /// Base URL (/api/v1)
-  static const String baseUrl = 'https://api.ghorbari.com/api/v1';
+  static const String baseUrl = 'https://ghorbari-backend.vercel.app/api/v1';
 
   /// ========================= SYSTEM ENDPOINTS =========================
   static const String health = '$baseUrl/health';
@@ -18,6 +18,7 @@ class ApiEndpoint {
   static const String logout = '$baseUrl/auth/logout';
   static const String forgotPassword = '$baseUrl/auth/forgot-password';
   static const String resetPassword = '$baseUrl/auth/reset-password';
+  static const String authMe = '$baseUrl/auth/me';
   static const String sendPhoneOtp = '$baseUrl/auth/phone/send-otp';
   static const String verifyPhoneOtp = '$baseUrl/auth/phone/verify';
 
@@ -33,6 +34,10 @@ class ApiEndpoint {
   static String propertyDetail(String id) => '$baseUrl/properties/$id';
   static String toggleFavoriteProperty(String id) =>
       '$baseUrl/properties/$id/favorite';
+
+  /// ========================= MEDIA ENDPOINTS =========================
+  static const String mediaUpload = '$baseUrl/media/upload';
+  static String mediaDetail(String id) => '$baseUrl/media/$id';
 
   /// ========================= NOTIFICATION ENDPOINTS =========================
   static const String notifications = '$baseUrl/notifications';
