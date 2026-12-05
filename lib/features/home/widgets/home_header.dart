@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 import '../../../core/constants/colors.dart';
-import '../../../core/constants/images.dart';
 import '../controllers/home_controller.dart';
 
 class HomeHeader extends StatelessWidget {
@@ -19,7 +18,7 @@ class HomeHeader extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Image.asset(
-          AppImages.logo,
+          'assets/icons/logo.png',
           width: 120.w,
           height: 48.h,
           fit: BoxFit.contain,
