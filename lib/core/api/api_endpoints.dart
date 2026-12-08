@@ -45,4 +45,10 @@ class ApiEndpoint {
       '$baseUrl/notifications/$id/read';
   static const String markAllNotificationsRead =
       '$baseUrl/notifications/read-all';
+
+  /// ========================= MONETIZATION & BANNERS =========================
+  static const String paymentPlans = '$baseUrl/payments/plans';
+  static const String paymentCheckout = '$baseUrl/payments/checkout';
+  static const String myPayments = '$baseUrl/payments/me';
+  static const String banners = '$baseUrl/banners';
 }
